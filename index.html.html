@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Aid Portal - Justice for All</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 2rem 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s 0.2s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s 0.4s backwards;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #ffd700;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ffd700;
+            margin: 1rem auto;
+        }
+
+        /* Legal Rights Grid */
+        .rights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .right-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #667eea;
+        }
+
+        .right-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .right-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .right-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .right-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .right-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        /* Lawyer Directory */
+        .lawyer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .lawyer-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .lawyer-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lawyer-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .lawyer-name {
+            font-size: 1.3rem;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .lawyer-specialty {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .lawyer-experience {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Emergency Help */
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .emergency-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .emergency-card:hover {
+            transform: scale(1.05);
+        }
+
+        .emergency-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .emergency-card a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: #1e3c72;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f5f5f5;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        /* Calendar UI */
+        .calendar-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .time-slot {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .time-slot:hover {
+            border-color: #667eea;
+            background: #f5f5ff;
+        }
+
+        .time-slot.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            animation: slideUp 0.5s;
+        }
+
+        .modal-content h2 {
+            color: #4caf50;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Background Sections */
+        .bg-light {
+            background: #f8f9fa;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">⚖️ Legal Aid Portal</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#rights">Your Rights</a></li>
+                <li><a href="#lawyers">Find Lawyer</a></li>
+                <li><a href="#ask">Ask a Lawyer</a></li>
+                <li><a href="#emergency">Emergency</a></li>
+                <li><a href="#faq">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Justice for All, Free Legal Awareness</h1>
+        <p>Empowering citizens with legal knowledge • Connecting with qualified lawyers • Protecting your rights</p>
+        <div class="cta-buttons">
+            <a href="#ask" class="btn btn-primary">Consult a Lawyer</a>
+            <a href="#emergency" class="btn btn-secondary">Emergency Help</a>
+        </div>
+    </section>
+
+    <!-- Know Your Rights Section -->
+    <section class="container" id="rights">
+        <h2 class="section-title">Know Your Legal Rights</h2>
+        <div class="rights-grid">
+            <div class="right-card">
+                <h3>🛡️ Consumer Rights</h3>
+                <ul>
+                    <li>Right to safety from hazardous goods</li>
+                    <li>Right to be informed about quality and price</li>
+                    <li>Right to choose from variety of products</li>
+                    <li>Right to be heard in consumer forums</li>
+                    <li>Right to seek redressal for grievances</li>
+                </ul>
+            </div>
+
+            <div class="right-card">
+                <h3>👩 Women's Safety Laws</h3>
+                <ul>
+                    <li>Protection from domestic violence (DV Act)</li>
+                    <li>Sexual harassment at workplace (POSH Act)</li>
+                    <li>Right to file FIR at any police station</li>
+                    <li>Free legal aid for women</li>
+                    <li>Maintenance rights under various laws</li>
+                </ul>
+            </div>
+
+            <div class="right-card">
+                <h3>💻 Cybercrime Protection</h3>
+                <ul>
+                    <li>Report cyberbullying and harassment</li>
+                    <li>Protection against identity theft</li>
+                    <li>Online fraud and scam reporting</li>
+                    <li>Social media privacy rights</li>
+                    <li>Data protection laws</li>
+                </ul>
+            </div>
+
+            <div class="right-card">
+                <h3>🏠 Property Rights</h3>
+                <ul>
+                    <li>Equal inheritance rights</li>
+                    <li>Right against illegal eviction</li>
+                    <li>Property documentation rights</li>
+                    <li>Tenant and landlord rights</li>
+                    <li>Dispute resolution mechanisms</li>
+                </ul>
+            </div>
+
+            <div class="right-card">
+                <h3>⚖️ Legal Aid & Justice</h3>
+                <ul>
+                    <li>Free legal services for poor</li>
+                    <li>Right to speedy trial</li>
+                    <li>Right to legal representation</li>
+                    <li>Bail and custody rights</li>
+                    <li>Protection against illegal detention</li>
+                </ul>
+            </div>
+
+            <div class="right-card">
+                <h3>👨‍👩‍👧‍👦 Family Law</h3>
+                <ul>
+                    <li>Child custody and support</li>
+                    <li>Divorce and separation rights</li>
+                    <li>Adoption procedures</li>
+                    <li>Guardianship laws</li>
+                    <li>Protection from domestic abuse</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lawyer Directory -->
+    <section class="container bg-light" id="lawyers">
+        <h2 class="section-title">Find Qualified Lawyers</h2>
+        <div class="lawyer-grid">
+            <div class="lawyer-card">
+                <div class="lawyer-avatar">👨‍⚖️</div>
+                <h3 class="lawyer-name">Adv. Rajesh Kumar</h3>
+                <p class="lawyer-specialty">Consumer Rights & Civil Law</p>
+                <p class="lawyer-experience">15 years experience</p>
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <div class="lawyer-card">
+                <div class="lawyer-avatar">👩‍⚖️</div>
+                <h3 class="lawyer-name">Adv. Priya Sharma</h3>
+                <p class="lawyer-specialty">Women's Rights & Family Law</p>
+                <p class="lawyer-experience">12 years experience</p>
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <div class="lawyer-card">
+                <div class="lawyer-avatar">👨‍⚖️</div>
+                <h3 class="lawyer-name">Adv. Amit Patel</h3>
+                <p class="lawyer-specialty">Cybercrime & IT Law</p>
+                <p class="lawyer-experience">10 years experience</p>
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <div class="lawyer-card">
+                <div class="lawyer-avatar">👩‍⚖️</div>
+                <h3 class="lawyer-name">Adv. Meera Reddy</h3>
+                <p class="lawyer-specialty">Property & Real Estate Law</p>
+                <p class="lawyer-experience">18 years experience</p>
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <div class="lawyer-card">
+                <div class="lawyer-avatar">👨‍⚖️</div>
+                <h3 class="lawyer-name">Adv. Vikram Singh</h3>
+                <p class="lawyer-specialty">Criminal Law & Legal Aid</p>
+                <p class="lawyer-experience">20 years experience</p>
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <div class="lawyer-card">
+                <div class="lawyer-avatar">👩‍⚖️</div>
+                <h3 class="lawyer-name">Adv. Anjali Desai</h3>
+                <p class="lawyer-specialty">Labor & Employment Law</p>
+                <p class="lawyer-experience">14 years experience</p>
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <!-- NEW LAWYERS -->
+            <div class="lawyer-card">
+                <div class="lawyer-avatar">👨‍⚖️</div>
+                <h3 class="lawyer-name">Adv. Karan Malhotra</h3>
+                <p class="lawyer-specialty">Corporate & Business Law</p>
+                <p class="lawyer-experience">16 years experience</p>
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <div class="lawyer-card">
+                <div class="lawyer-avatar">👩‍⚖️</div>
+                <h3 class="lawyer-name">Adv. Sneha Iyer</h3>
+                <p class="lawyer-specialty">Immigration & Visa Law</p>
+                <p class="lawyer-experience">8 years experience</p>
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <div class="lawyer-card">
+                <div class="lawyer-avatar">👨‍⚖️</div>
+                <h3 class="lawyer-name">Adv. Rohit Verma</h3>
+                <p class="lawyer-specialty">Tax & Financial Law</p>
+                <p class="lawyer-experience">13 years experience</p>
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ask a Lawyer Form -->
+    <section class="container" id="ask">
+        <h2 class="section-title">Ask a Lawyer</h2>
+        <div class="form-container">
+            <form id="askLawyerForm">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="form-group">
+                    <label for="issueType">Legal Issue Type *</label>
+                    <select id="issueType" required>
+                        <option value="">Select an option</option>
+                        <option value="consumer">Consumer Rights</option>
+                        <option value="women">Women's Safety</option>
+                        <option value="cyber">Cybercrime</option>
+                        <option value="property">Property Issues</option>
+                        <option value="family">Family Law</option>
+                        <option value="criminal">Criminal Law</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Describe Your Legal Issue *</label>
+                    <textarea id="description" required placeholder="Please provide details about your legal concern..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Query</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Appointment Booking -->
+    <section class="container bg-light" id="booking">
+        <h2 class="section-title">Book an Appointment</h2>
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <h3>Select a Date and Time</h3>
+            </div>
+            <div class="form-group">
+                <label for="appointmentDate">Choose Date</label>
+                <input type="date" id="appointmentDate">
+            </div>
+            <div class="form-group">
+                <label for="lawyerSelect">Select Lawyer</label>
+                <select id="lawyerSelect">
+                    <option value="">Choose a lawyer</option>
+                    <option value="1">Adv. Rajesh Kumar - Consumer Rights</option>
+                    <option value="2">Adv. Priya Sharma - Women's Rights</option>
+                    <option value="3">Adv. Amit Patel - Cybercrime</option>
+                    <option value="4">Adv. Meera Reddy - Property Law</option>
+                    <option value="5">Adv. Vikram Singh - Criminal Law</option>
+                    <option value="6">Adv. Anjali Desai - Labor Law</option>
+                    <option value="7">Adv. Karan Malhotra - Corporate Law</option>
+                    <option value="8">Adv. Sneha Iyer - Immigration Law</option>
+                    <option value="9">Adv. Rohit Verma - Tax Law</option>
+                </select>
+            </div>
+            <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Available Time Slots</h4>
+            <div class="time-slots">
+                <div class="time-slot" data-time="09:00">09:00 AM</div>
+                <div class="time-slot" data-time="10:00">10:00 AM</div>
+                <div class="time-slot" data-time="11:00">11:00 AM</div>
+                <div class="time-slot" data-time="12:00">12:00 PM</div>
+                <div class="time-slot" data-time="14:00">02:00 PM</div>
+                <div class="time-slot" data-time="15:00">03:00 PM</div>
+                <div class="time-slot" data-time="16:00">04:00 PM</div>
+                <div class="time-slot" data-time="17:00">05:00 PM</div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;" id="confirmAppointment">Confirm Appointment</button>
+        </div>
+    </section>
+
+    <!-- Emergency Help -->
+    <section class="container" id="emergency">
+        <h2 class="section-title">Emergency Help</h2>
+        <div class="emergency-grid">
+            <div class="emergency-card">
+                <div class="emergency-icon">🚨</div>
+                <h3>Police Helpline</h3>
+                <p>For immediate police assistance</p>
+                <a href="tel:100">100</a>
+            </div>
+
+            <div class="emergency-card">
+                <div class="emergency-icon">👩</div>
+                <h3>Women's Helpline</h3>
+                <p>24/7 support for women in distress</p>
+                <a href="tel:1091">1091</a>
+            </div>
+
+            <div class="emergency-card">
+                <div class="emergency-icon">💻</div>
+                <h3>Cybercrime Portal</h3>
+                <p>Report cybercrimes online</p>
+                <a href="https://cybercrime.gov.in" target="_blank">Report Now</a>
+            </div>
+
+            <div class="emergency-card">
+                <div class="emergency-icon">🆘</div>
+                <h3>Child Helpline</h3>
+                <p>Protection for children</p>
+                <a href="tel:1098">1098</a>
+            </div>
+
+            <div class="emergency-card">
+                <div class="emergency-icon">📞</div>
+                <h3>Legal Aid Helpline</h3>
+                <p>Free legal assistance</p>
+                <a href="tel:15100">15100</a>
+            </div>
+
+            <div class="emergency-card">
+                <div class="emergency-icon">🚑</div>
+                <h3>National Emergency</h3>
+                <p>Medical & disaster emergency</p>
+                <a href="tel:112">112</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="container bg-light" id="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Can I change my legal name?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                Yes, you can change your name through a newspaper advertisement and publication in the Official Gazette. The process involves: publishing a notice in two newspapers (one local, one national), getting it notarized, and publishing in the Gazette. Update your name in all official documents like Aadhaar, PAN, passport, etc. Some states require additional affidavits.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                What should I do if I'm a victim of online fraud?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                Immediately report the incident on the National Cybercrime Reporting Portal (cybercrime.gov.in). Save all evidence including screenshots, transaction details, and communications. File an FIR at your local police station or cyber cell. Contact your bank to freeze the fraudulent transaction if applicable.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                How can I get free legal aid?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                If your annual income is below the prescribed limit, you can approach the District Legal Services Authority (DLSA) or State Legal Services Authority (SLSA) in your area. They provide free legal consultation, representation in courts, and assistance in drafting legal documents. Call 15100 for legal aid helpline.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                What are my rights during a police investigation?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                You have the right to remain silent and not incriminate yourself. You cannot be detained for more than 24 hours without being produced before a magistrate. You have the right to inform someone about your arrest, get legal representation, and be informed of the grounds of arrest. Police cannot arrest you without proper documentation except in specific circumstances.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                How do I file a consumer complaint?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                For disputes up to ₹1 crore, file with the District Consumer Forum. For ₹1-10 crores, approach the State Commission. Above ₹10 crores, file with the National Commission. You can file online through the edaakhil.nic.in portal. Keep all purchase receipts, warranty cards, and communication records as evidence.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                What should I do if I face workplace harassment?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                Document all incidents with dates, times, and witnesses. File a written complaint with your company's Internal Complaints Committee (ICC) as per POSH Act. If no ICC exists or you're unsatisfied with the response, approach the Local Complaints Committee (LCC). You can also file a police complaint or approach the labor department.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                How can I report domestic violence?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                Call Women's Helpline 1091 or 181 immediately. File a complaint with the nearest police station or Protection Officer appointed under the Domestic Violence Act. You can seek protection orders, residence orders, monetary relief, and custody orders. Contact local women's organizations or legal aid centers for free support and shelter.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                What are my rights as a tenant?
+                <span>▼</span>
+            </div>
+            <div class="faq-answer">
+                You have the right to peaceful possession, proper notice before eviction (as per rent agreement or local laws), return of security deposit, and basic amenities. The landlord cannot forcibly evict you without legal process. Keep rent receipts, maintain the property, and follow the terms of your rental agreement. For disputes, approach the Rent Control Tribunal.
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Confirmations -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <h2>✓ Thank You!</h2>
+            <p id="modalMessage">Your submission has been received. A lawyer will contact you within 24 hours.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Legal Aid Portal - Justice for All</strong></p>
+        <p>Empowering citizens through free legal awareness and accessible justice</p>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem;">© 2024 Legal Aid Portal. A social initiative for justice accessibility.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.8;">Disclaimer: This portal provides general legal information and is not a substitute for professional legal advice. Always consult with a qualified lawyer for your specific legal matters.</p>
+    </footer>
+
+    <script>
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('span');
+            
+            answer.classList.toggle('active');
+            icon.style.transform = answer.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Ask Lawyer Form - CONNECTED TO BACKEND
+        document.getElementById('askLawyerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                issueType: document.getElementById('issueType').value,
+                description: document.getElementById('description').value
+            };
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/queries', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showModal(`Thank you! Your query has been submitted successfully.\n\nQuery ID: ${data.queryId}\n\nA qualified lawyer will review your case and contact you within 24 hours.`);
+                    this.reset();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to submit query. Please try again.');
+            }
+        });
+
+        // Time Slot Selection
+        const timeSlots = document.querySelectorAll('.time-slot');
+        let selectedTime = null;
+
+        timeSlots.forEach(slot => {
+            slot.addEventListener('click', function() {
+                timeSlots.forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedTime = this.getAttribute('data-time');
+            });
+        });
+
+        // Appointment Confirmation - CONNECTED TO BACKEND
+        document.getElementById('confirmAppointment').addEventListener('click', async function() {
+            const date = document.getElementById('appointmentDate').value;
+            const lawyerId = document.getElementById('lawyerSelect').value;
+            
+            if (!date) {
+                alert('Please select a date');
+                return;
+            }
+            if (!lawyerId) {
+                alert('Please select a lawyer');
+                return;
+            }
+            if (!selectedTime) {
+                alert('Please select a time slot');
+                return;
+            }
+            
+            const appointmentData = {
+                userId: '507f1f77bcf86cd799439011',
+                lawyerId: lawyerId,
+                date: date,
+                time: selectedTime,
+                notes: 'Appointment booked through portal'
+            };
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/appointments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(appointmentData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const lawyerName = document.getElementById('lawyerSelect').options[document.getElementById('lawyerSelect').selectedIndex].text;
+                    showModal(`Appointment Confirmed!\n\nDate: ${new Date(date).toLocaleDateString('en-IN')}\nTime: ${selectedTime}\nLawyer: ${lawyerName}\n\nDone.`);
+                    
+                    document.getElementById('appointmentDate').value = '';
+                    document.getElementById('lawyerSelect').value = '';
+                    timeSlots.forEach(s => s.classList.remove('selected'));
+                    selectedTime = null;
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to book appointment.');
+            }
+        });
+
+        // Modal Functions
+        function showModal(message) {
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Set minimum date for appointment booking to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('appointmentDate').setAttribute('min', today);
+
+        // Load lawyers from database when page loads
+        async function loadLawyers() {
+            try {
+                const response = await fetch('http://localhost:5000/api/lawyers');
+                const data = await response.json();
+                
+                if (data.lawyers && data.lawyers.length > 0) {
+                    displayLawyers(data.lawyers);
+                    populateLawyerDropdown(data.lawyers);
+                }
+            } catch (error) {
+                console.error('Error loading lawyers:', error);
+            }
+        }
+
+        function displayLawyers(lawyers) {
+            const lawyerGrid = document.querySelector('.lawyer-grid');
+            lawyerGrid.innerHTML = '';
+            
+            lawyers.forEach(lawyer => {
+                const card = `
+                    <div class="lawyer-card">
+                        <div class="lawyer-avatar">👨‍⚖️</div>
+                        <h3 class="lawyer-name">${lawyer.name}</h3>
+                        <p class="lawyer-specialty">${lawyer.specialization}</p>
+                        <p class="lawyer-experience">${lawyer.experience} years experience</p>
+                        <a href="#booking" class="btn btn-primary">Book Appointment</a>
+                    </div>
+                `;
+                lawyerGrid.innerHTML += card;
+            });
+        }
+
+        function populateLawyerDropdown(lawyers) {
+            const select = document.getElementById('lawyerSelect');
+            select.innerHTML = '<option value="">Choose a lawyer</option>';
+            
+            lawyers.forEach(lawyer => {
+                const option = document.createElement('option');
+                option.value = lawyer._id;
+                option.textContent = `${lawyer.name} - ${lawyer.specialization}`;
+                select.appendChild(option);
+            });
+        }
+
+        // Load lawyers when page loads
+        window.addEventListener('DOMContentLoaded', loadLawyers);
+    </script>
+</body>
+</html>

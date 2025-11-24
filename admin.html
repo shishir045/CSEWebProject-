@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Legal Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #1e3c72;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #1e3c72;
+            color: white;
+        }
+        .badge {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        .pending { background: #ffd700; }
+        .scheduled { background: #4caf50; color: white; }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Admin Dashboard</h1>
+    
+    <div class="section">
+        <h2>Legal Queries Received</h2>
+        <button onclick="loadQueries()">🔄 Refresh Queries</button>
+        <div id="queriesContainer"></div>
+    </div>
+
+    <div class="section">
+        <h2>Appointments Booked</h2>
+        <button onclick="loadAppointments()">🔄 Refresh Appointments</button>
+        <div id="appointmentsContainer"></div>
+    </div>
+
+    <script>
+        async function loadQueries() {
+            try {
+                const response = await fetch('http://localhost:5000/api/queries');
+                const data = await response.json();
+                
+                const container = document.getElementById('queriesContainer');
+                
+                if (data.count === 0) {
+                    container.innerHTML = '<p>No queries submitted yet.</p>';
+                    return;
+                }
+                
+                let html = `<p><strong>Total Queries: ${data.count}</strong></p><table>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Issue Type</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Submitted At</th>
+                    </tr>`;
+                
+                data.queries.forEach(query => {
+                    html += `
+                        <tr>
+                            <td>${query.name}</td>
+                            <td>${query.email}</td>
+                            <td>${query.phone || 'N/A'}</td>
+                            <td>${query.issueType}</td>
+                            <td>${query.description.substring(0, 50)}...</td>
+                            <td><span class="badge pending">${query.status}</span></td>
+                            <td>${new Date(query.createdAt).toLocaleString()}</td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</table>';
+                container.innerHTML = html;
+            } catch (error) {
+                document.getElementById('queriesContainer').innerHTML = 
+                    '<p style="color: red;">Error loading queries. Make sure backend is running!</p>';
+            }
+        }
+
+        async function loadAppointments() {
+            try {
+                const response = await fetch('http://localhost:5000/api/appointments');
+                const data = await response.json();
+                
+                const container = document.getElementById('appointmentsContainer');
+                
+                if (data.count === 0) {
+                    container.innerHTML = '<p>No appointments booked yet.</p>';
+                    return;
+                }
+                
+                let html = `<p><strong>Total Appointments: ${data.count}</strong></p><table>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Lawyer ID</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th>Booked At</th>
+                    </tr>`;
+                
+                data.appointments.forEach(apt => {
+                    html += `
+                        <tr>
+                            <td>${new Date(apt.date).toLocaleDateString()}</td>
+                            <td>${apt.time}</td>
+                            <td>${apt.lawyerId}</td>
+                            <td><span class="badge scheduled">${apt.status}</span></td>
+                            <td>${apt.notes}</td>
+                            <td>${new Date(apt.createdAt).toLocaleString()}</td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</table>';
+                container.innerHTML = html;
+            } catch (error) {
+                document.getElementById('appointmentsContainer').innerHTML = 
+                    '<p style="color: red;">Error loading appointments. Make sure backend is running!</p>';
+            }
+        }
+
+        // Load data when page opens
+        window.addEventListener('DOMContentLoaded', () => {
+            loadQueries();
+            loadAppointments();
+        });
+    </script>
+</body>
+</html>
