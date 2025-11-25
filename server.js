@@ -1,14 +1,22 @@
 const express = require('express');
 const cors = require('cors');
+const { MongoClient } = require('mongodb');
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// Fake database (stored in memory)
-let queries = [];
-let appointments = [];
-let lawyers = [
+// ⬇️ PASTE YOUR MONGODB CONNECTION STRING HERE ⬇️
+const uri = 'mongodb+srv://admin123:Pass1234@cluster0.qzyaaix.mongodb.net/legalAidDB?appName=Cluster0';
+
+// Replace <password> with your actual password
+
+const client = new MongoClient(uri);
+
+let db, queriesCollection, appointmentsCollection, lawyersCollection;
+
+// Initial lawyers data
+const initialLawyers = [
     {
         _id: '1',
         name: 'Adv. Rajesh Kumar',
@@ -69,7 +77,6 @@ let lawyers = [
         bio: 'Employment rights advocate',
         isVerified: true
     },
-    // NEW LAWYERS
     {
         _id: '7',
         name: 'Adv. Karan Malhotra',
@@ -102,59 +109,106 @@ let lawyers = [
     }
 ];
 
+// Connect to MongoDB
+async function connectDB() {
+    try {
+        await client.connect();
+        console.log('✅ Connected to MongoDB!');
+        
+        db = client.db('legalAidDB');
+        queriesCollection = db.collection('queries');
+        appointmentsCollection = db.collection('appointments');
+        lawyersCollection = db.collection('lawyers');
+        
+        // Insert initial lawyers if collection is empty
+        const lawyerCount = await lawyersCollection.countDocuments();
+        if (lawyerCount === 0) {
+            await lawyersCollection.insertMany(initialLawyers);
+            console.log('✅ Initial lawyers data loaded');
+        }
+    } catch (error) {
+        console.error('❌ MongoDB connection error:', error);
+    }
+}
+
+connectDB();
+
 // Health check
 app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', message: 'Backend working!' });
 });
 
 // Get all lawyers
-app.get('/api/lawyers', (req, res) => {
-    console.log('✓ Lawyers list requested');
-    res.json({ lawyers, count: lawyers.length });
+app.get('/api/lawyers', async (req, res) => {
+    try {
+        const lawyers = await lawyersCollection.find({}).toArray();
+        console.log('✓ Lawyers list requested');
+        res.json({ lawyers, count: lawyers.length });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 
 // Submit legal query (POST)
-app.post('/api/queries', (req, res) => {
-    const query = {
-        ...req.body,
-        _id: Date.now().toString(),
-        status: 'pending',
-        createdAt: new Date()
-    };
-    queries.push(query);
-    console.log('✓ Query received from:', query.name, '-', query.issueType);
-    res.status(201).json({ 
-        message: 'Query submitted successfully', 
-        queryId: query._id 
-    });
+app.post('/api/queries', async (req, res) => {
+    try {
+        const query = {
+            ...req.body,
+            _id: Date.now().toString(),
+            status: 'pending',
+            createdAt: new Date()
+        };
+        await queriesCollection.insertOne(query);
+        console.log('✓ Query received from:', query.name, '-', query.issueType);
+        res.status(201).json({ 
+            message: 'Query submitted successfully', 
+            queryId: query._id 
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 
 // Get all queries (GET - for admin)
-app.get('/api/queries', (req, res) => {
-    console.log('✓ Admin viewing queries - Total:', queries.length);
-    res.json({ queries, count: queries.length });
+app.get('/api/queries', async (req, res) => {
+    try {
+        const queries = await queriesCollection.find({}).toArray();
+        console.log('✓ Admin viewing queries - Total:', queries.length);
+        res.json({ queries, count: queries.length });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 
 // Book appointment (POST)
-app.post('/api/appointments', (req, res) => {
-    const appointment = {
-        ...req.body,
-        _id: Date.now().toString(),
-        status: 'scheduled',
-        createdAt: new Date()
-    };
-    appointments.push(appointment);
-    console.log('✓ Appointment booked for:', appointment.date, appointment.time);
-    res.status(201).json({ 
-        message: 'Appointment booked successfully', 
-        appointment 
-    });
+app.post('/api/appointments', async (req, res) => {
+    try {
+        const appointment = {
+            ...req.body,
+            _id: Date.now().toString(),
+            status: 'scheduled',
+            createdAt: new Date()
+        };
+        await appointmentsCollection.insertOne(appointment);
+        console.log('✓ Appointment booked for:', appointment.date, appointment.time);
+        res.status(201).json({ 
+            message: 'Appointment booked successfully', 
+            appointment 
+        });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 
 // Get all appointments (GET - for admin)
-app.get('/api/appointments', (req, res) => {
-    console.log('✓ Admin viewing appointments - Total:', appointments.length);
-    res.json({ appointments, count: appointments.length });
+app.get('/api/appointments', async (req, res) => {
+    try {
+        const appointments = await appointmentsCollection.find({}).toArray();
+        console.log('✓ Admin viewing appointments - Total:', appointments.length);
+        res.json({ appointments, count: appointments.length });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 
 const PORT = 5000;
@@ -162,6 +216,6 @@ app.listen(PORT, () => {
     console.log('========================================');
     console.log('🚀 Backend is RUNNING!');
     console.log('📍 URL: http://localhost:5000');
-    console.log('✅ ' + lawyers.length + ' lawyers available');
+    console.log('✅ MongoDB connected');
     console.log('========================================');
 });
